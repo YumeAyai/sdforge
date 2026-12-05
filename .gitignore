@@ -10,3 +10,6 @@
 
 # local hardware-test downloads (adb/platform-tools, etc.)
 /.tools/
+
+# local raw card backups (large, may contain sensitive data)
+/backups/
