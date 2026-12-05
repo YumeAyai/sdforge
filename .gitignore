@@ -7,3 +7,6 @@
 
 # local research notes and scratch data
 /.ref/
+
+# local hardware-test downloads (adb/platform-tools, etc.)
+/.tools/
