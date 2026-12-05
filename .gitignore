@@ -13,3 +13,6 @@
 
 # local raw card backups (large, may contain sensitive data)
 /backups/
+
+# cross-build output
+/build-arm/
