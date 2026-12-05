@@ -1,4 +1,7 @@
-FE:3432	Observed Philips-branded sample; actual manufacturer unknown; local experiment, 2026-12-05
-1B:534D	Observed 512 MB industrial sample; manufacturer not established; local experiment
-2C:0000	Observed abnormal 256 MB sample; manufacturer not established; local experiment
-27:5048	Observed SD128 sample; manufacturer not established; local experiment
+# SDForge database table v1. Tab-separated. First column is the key.
+# source and confidence are mandatory for new rows; see docs/database.md.
+key	mid	oid	vendor	source	confidence	notes
+FE:3432	FE	3432	Philips (brand only)	Local CID capture, 2026-12-05	low	Brand label observed; actual manufacturer not established. Do not infer NAND or controller vendor.
+1B:534D	1B	534D	Unknown industrial sample	Local CID capture, 2026-12-05	low	512 MB industrial sample; manufacturer not established.
+2C:0000	2C	0000	Unknown abnormal sample	Local CID capture, 2026-12-05	low	256 MB sample that once enumerated at 8 MiB; manufacturer not established.
+27:5048	27	5048	Unknown 128 MB sample	Local CID capture, 2026-12-05	low	Old SDSC boot sample; manufacturer not established.

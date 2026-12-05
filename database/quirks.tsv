@@ -1,0 +1,7 @@
+# SDForge database table v1. Tab-separated. First column is the key.
+# source and confidence are mandatory for new rows; see docs/database.md.
+key	scope	description	source	confidence	notes
+mmc-cid-date	MMC/eMMC	The 4-bit CID year nibble uses a 1997 epoch but EXT_CSD revisions >=5 move the effective epoch by 16 years.	Linux 6.12 drivers/mmc/core/mmc.c; JEDEC JESD84-B451	medium	SDForge reports the raw field and whether the year was resolved.
+emmc-csd-capacity	MMC/eMMC	CSD capacity on eMMC is a legacy <=2 GiB view; EXT_CSD SEC_COUNT is authoritative.	Linux 6.12 drivers/mmc/core/mmc.c; JEDEC eMMC standard	high	Do not trust CSD capacity alone on eMMC.
+sd-csd-v3	SD	SD CSD structure 2 (v3.0) expands C_SIZE to 28 bits for SDUC.	SD Physical Layer Simplified Specification; Linux 6.12 drivers/mmc/core/sd.c	medium	SDForge decodes structure 0/1/2.
+cbm3080-8mib	CBM3080 samples	Two cards showed a CBM3080 signature and anomalous readable capacity; one exposed 8 MiB over SPI and dynamic sector content.	Local experiment, unresolved	low	Mechanism not established. Retain uncertainty.

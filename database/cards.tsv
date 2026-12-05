@@ -1,4 +1,7 @@
-fe3432534400000020000000e20182a7	Philips-labelled 64 GB A1/V30 sample; label not independently authenticated
-1b534d303030303010b1b27d50009aab	512 MB industrial sample; recovered capacity 996352 sectors
-2c0000414620484d5010aca0046698ff	256 MB industrial sample in abnormal 8 MiB state
-2750485344313238207c7133a00081dd	128 MB boot sample
+# SDForge database table v1. Tab-separated. First column is the key.
+# source and confidence are mandatory for new rows; see docs/database.md.
+key	label	source	confidence	notes
+FE3432534400000020000000E20182A7	Philips-labelled 64 GB A1/V30 sample	Local sysfs CID capture, 2026-12-05	low	Label not independently authenticated. MID/OID match is a sample match, not proof.
+1B534D303030303010B1B27D50009AAB	512 MB industrial sample with recovered capacity	Local CID capture and experiment notes	low	Capacity later returned to normal after reformat; controller suspected CBM3080, not proven.
+2C0000414620484D5010ACA0046698FF	256 MB industrial sample in abnormal 8 MiB state	Local CID capture and GPIO SPI experiment	low	Native enumeration failed; 8 MiB readable over SPI. Dynamic sector content observed.
+2750485344313238207C7133A00081DD	128 MB SDSC boot sample	Local CID capture	low	Old SDSC baseline sample.

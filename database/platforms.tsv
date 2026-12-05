@@ -1,0 +1,4 @@
+# SDForge database table v1. Tab-separated. First column is the key.
+# source and confidence are mandatory for new rows; see docs/database.md.
+key	platform	soc	pin_clk	pin_mosi	pin_miso	pin_cs	pinmux	source	confidence	notes
+rv1103	Luckfox Pico Mini B	Rockchip RV1103	100	101	99	102	0xff558040=0xff000000;0xff558044=0xffff0000	Local experiment; README-v0.1	low	Values are board-specific and not from a public TRM. GPIO MMIO base deliberately unset.

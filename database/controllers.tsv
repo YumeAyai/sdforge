@@ -1,1 +1,4 @@
-CBM3080	Chipsbank signature observed; private command semantics unknown; no verified firmware or datasheet included
+# SDForge database table v1. Tab-separated. First column is the key.
+# source and confidence are mandatory for new rows; see docs/database.md.
+key	controller	vendor	source	confidence	notes
+CBM3080	Chipsbank CBM3080	Chipsbank	Local observations on two industrial cards	low	Signature observed at sector start; private command semantics and firmware behaviour unknown. No datasheet included.

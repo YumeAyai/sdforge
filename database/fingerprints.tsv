@@ -1,1 +1,4 @@
-CBM3080	Chipsbank CBM3080 signature at sector start; suspected controller/diagnostic mode, not proven; observed on two industrial cards
+# SDForge database table v1. Tab-separated. First column is the key.
+# source and confidence are mandatory for new rows; see docs/database.md.
+key	signature	meaning	source	confidence	notes
+CBM3080	Chipsbank CBM3080	Signature at the start of a sector; suspected controller or diagnostic mode	Local dump from two industrial samples	low	Presence is a fingerprint, not proof of controller, NAND or firmware.

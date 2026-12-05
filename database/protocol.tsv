@@ -1,16 +1,10 @@
-CMD0	GO_IDLE_STATE	reset	SPI R1; changes protocol state
-CMD8	SEND_IF_COND	init	SPI R7; argument 0x1aa; legacy cards may reject
-CMD9	SEND_CSD	get csd / capacity	SPI R1 + 16 bytes
-CMD10	SEND_CID	get cid	SPI R1 + 16 bytes
-CMD13	SEND_STATUS	get status	SPI R2
-CMD16	SET_BLOCKLEN	init	512 bytes for SDSC
-CMD17	READ_SINGLE_BLOCK	read LBA	SPI R1 + 512 bytes; address derived from OCR
-CMD55	APP_CMD	internal prefix	SPI R1; precedes ACMD
-ACMD41	SD_SEND_OP_COND	init	HCS bit 30 for SD v2; SPI R1
-ACMD51	SEND_SCR	get scr	SPI R1 + 8 bytes
-ACMD13	SD_STATUS	get sd-status	SPI R2 + 64 bytes
-CMD58	READ_OCR	get ocr	SPI R3; CCS bit 30
-CMD6	SWITCH_FUNC	get functions	SPI R1 + 64 bytes; check mode only
-CMD56	GEN_CMD	raw	vendor-specific; may hang or alter card; direction bit 0
-CMD24	WRITE_BLOCK	unsupported	writes data; dangerous
-CMD38	ERASE	unsupported	erase; dangerous
+# SDForge database table v1. Tab-separated. First column is the key.
+# source and confidence are mandatory for new rows; see docs/database.md.
+key	summary	details	source	confidence
+CMD0	GO_IDLE_STATE: enter SPI mode / reset protocol state	CMD0 with CS low and CRC 0x95 is the SPI entry sequence. In native mode it resets the card state machine.	SD/MMC specifications; local SPI tests	high
+CMD8	SEND_IF_COND (SD) or SEND_EXT_CSD (MMC)	Same opcode, different meaning by protocol. SD SPI expects R7 with the 0x1AA echo; eMMC uses CMD8 with a 512-byte data read to fetch EXT_CSD.	SD spec; JEDEC eMMC; Linux mmc core	high
+CMD13	SEND_STATUS: read R1 card status	SPI returns R2 (two bytes); native returns the full 32-bit R1. State bits 12:9 and READY_FOR_DATA bit 8 are the useful health fields.	SD/MMC specifications	high
+CMD56	GEN_CMD: vendor-specific general command	Direction is encoded in bit 0 of the argument. Semantics are vendor-defined; it may change state or hang. SDForge treats it as vendor-risk and never writes.	Local experiments; vendor observations	low
+ACMD41	SD_SEND_OP_COND: SD initialization	Send CMD55 first. HCS bit 30 requests high capacity; poll until the idle bit clears. SPI returns R1 only.	SD specification	high
+ACMD51	SEND_SCR: read the 64-bit SCR	Requires CMD55. SPI returns R1 then 8 bytes. CRC7 covers the first 7 bytes.	SD specification	high
+SPI	SPI framing and timeouts	74+ clocks with CS high, CMD0, CMD8, ACMD41, CMD58, then CMD16 for SDSC. Data tokens are 0xFE or 0xFC; each block has a CRC16. Every command has CRC7.	SD SPI specification; local experiments	high

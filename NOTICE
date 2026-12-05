@@ -1,0 +1,27 @@
+SDForge
+Copyright (C) 2026 SDForge contributors
+
+This project is licensed under the GNU General Public License, version 2
+only (GPL-2.0-only). See LICENSE.
+
+No third-party source code is vendored in this repository. The project
+uses Linux UAPI headers (linux/mmc/ioctl.h, linux/gpio.h) under their
+respective kernel headers' terms; using those interfaces does not make
+SDForge a derivative work of the kernel.
+
+The MMC response-type flag values redefined in
+src/transport/mmc_ioctl.c are interface constants of the Linux MMC ioctl
+ABI. They are reproduced as numeric constants because they are not part of
+the installed UAPI header.
+
+Reference projects studied for design and correctness (no code copied):
+  - mmc-utils, GPL-2.0, https://git.kernel.org/pub/scm/utils/mmc/mmc-utils.git
+  - Linux MMC subsystem, GPL-2.0, https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+  - flashrom, GPL-2.0, https://www.flashrom.org/
+  - OpenOCD, GPL-2.0, https://openocd.org/
+  - linenoise, BSD-2-Clause, https://github.com/antirez/linenoise
+
+The database under database/ contains observations made by the project
+authors and is not a copy of any third-party vendor database. See
+docs/database.md and docs/licensing.md for the evidence and licensing
+policy.
