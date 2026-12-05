@@ -1,0 +1,16 @@
+CMD0	GO_IDLE_STATE	reset	SPI R1; changes protocol state
+CMD8	SEND_IF_COND	init	SPI R7; argument 0x1aa; legacy cards may reject
+CMD9	SEND_CSD	get csd / capacity	SPI R1 + 16 bytes
+CMD10	SEND_CID	get cid	SPI R1 + 16 bytes
+CMD13	SEND_STATUS	get status	SPI R2
+CMD16	SET_BLOCKLEN	init	512 bytes for SDSC
+CMD17	READ_SINGLE_BLOCK	read LBA	SPI R1 + 512 bytes; address derived from OCR
+CMD55	APP_CMD	internal prefix	SPI R1; precedes ACMD
+ACMD41	SD_SEND_OP_COND	init	HCS bit 30 for SD v2; SPI R1
+ACMD51	SEND_SCR	get scr	SPI R1 + 8 bytes
+ACMD13	SD_STATUS	get sd-status	SPI R2 + 64 bytes
+CMD58	READ_OCR	get ocr	SPI R3; CCS bit 30
+CMD6	SWITCH_FUNC	get functions	SPI R1 + 64 bytes; check mode only
+CMD56	GEN_CMD	raw	vendor-specific; may hang or alter card; direction bit 0
+CMD24	WRITE_BLOCK	unsupported	writes data; dangerous
+CMD38	ERASE	unsupported	erase; dangerous

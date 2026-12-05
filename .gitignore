@@ -1,0 +1,9 @@
+# build artifacts
+/build/
+*.o
+*.d
+*.a
+/sdforge
+
+# local research notes and scratch data
+/.ref/
