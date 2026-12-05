@@ -13,6 +13,13 @@ sysfs attribute; it contains the attributes SDForge reads.
 - `ssr`: all zeros (synthetic; only used for presence)
 - `ocr`: 0 (the native sample's OCR is not authoritative)
 
+## sysfs/sd128
+
+A real sysfs capture from the 128 MB SDSC card (`SD128`, 2008) used as the
+root card on a Luckfox Pico Mini (RV1103): CID/CSD/SCR/OCR/SSR, RCA 0x7.
+The SCR CRC7 byte is zero; the fixture preserves that so the “not set”
+handling is regression-tested.
+
 ## sysfs/emmc
 
 A real capture from an eMMC on the development host: type MMC, 14.7 GiB

@@ -423,11 +423,22 @@ static int diag_registers(const struct sf_device *dev,
 		if (sf_decode_scr(dev->scr, &scr, err, errlen) == SF_OK) {
 			sf_diag_add_metric(r, "sd_spec", "SD spec",
 					   sf_sd_spec_name(scr.spec));
-			if (!scr.crc_ok)
-				sf_diag_add_finding(r, "scr-crc",
-						    SF_SEV_WARNING,
-						    "SCR CRC7 mismatch",
-						    "SCR decoding is unreliable.");
+			if (!scr.crc_ok) {
+				if (scr.crc == 0)
+					sf_diag_add_finding(
+						r, "scr-crc-zero", SF_SEV_NOTICE,
+						"SCR CRC field is not programmed",
+						"This card stores zero in the SCR "
+						"CRC7 field, as observed on a real "
+						"128 MB SDSC sample. The fields "
+						"still decode, but the CRC cannot "
+						"be verified.");
+				else
+					sf_diag_add_finding(
+						r, "scr-crc", SF_SEV_WARNING,
+						"SCR CRC7 mismatch",
+						"SCR decoding is unreliable.");
+			}
 			if (!(scr.bus_widths & 0x5))
 				sf_diag_add_finding(
 					r, "scr-buswidth", SF_SEV_WARNING,

@@ -273,7 +273,8 @@ static int diag_decode_device(struct sf_cli *cli, const struct sf_device *dev,
 		       "bus=0x%X crc=%s\n",
 		       scr.spec, sf_sd_spec_name(scr.spec), scr.spec3,
 		       scr.spec4, scr.specx, scr.bus_widths,
-		       scr.crc_ok ? "ok" : "BAD");
+		       scr.crc == 0 ? "not set"
+				    : (scr.crc_ok ? "ok" : "BAD"));
 	if (dev->has_ssr &&
 	    sf_decode_ssr(dev->ssr, &ssr, NULL, 0) == SF_OK)
 		printf("  SSR: speed_class=%s UHS_grade=%u video_class=%u "
@@ -1027,7 +1028,8 @@ static void register_text(enum sf_card_type type, unsigned ext_rev,
 			       "CRC=%s\n",
 			       scr.spec, sf_sd_spec_name(scr.spec), scr.spec3,
 			       scr.spec4, scr.bus_widths,
-			       scr.crc_ok ? "ok" : "BAD");
+			       scr.crc == 0 ? "not set"
+					    : (scr.crc_ok ? "ok" : "BAD"));
 	} else if (!strcmp(name, "ocr")) {
 		struct sf_ocr ocr;
 

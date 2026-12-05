@@ -9,6 +9,7 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 PHILIPS="$ROOT/tests/fixtures/sysfs/philips"
 EMMC="$ROOT/tests/fixtures/sysfs/emmc"
+SD128="$ROOT/tests/fixtures/sysfs/sd128"
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
 json() { "$BIN" --json "$@"; }
@@ -49,6 +50,21 @@ jq -e '.device.type == "MMC" and
 
 "$BIN" identify "$PHILIPS" | grep -q "Philips-labelled" ||
 	fail "database label in text output"
+
+json identify "$SD128" > "$TMP/sd128.json" || fail "identify sd128"
+jq -e '.device.cid.decoded.product_name == "SD128" and
+       .device.cid.decoded.mdt_year == 2008 and
+       .device.cid.decoded.crc_ok == true and
+       .device.csd.decoded.capacity_bytes == 126353408 and
+       .device.scr.decoded.crc_ok == false and
+       .device.ssr.decoded.speed_class == 2' \
+	"$TMP/sd128.json" >/dev/null || fail "sd128 decode"
+
+json diag "$SD128" registers > "$TMP/sd128-diag.json" ||
+	fail "sd128 diag"
+jq -e '.report.findings[] | select(.id == "scr-crc-zero" and
+       .severity == "notice")' "$TMP/sd128-diag.json" >/dev/null ||
+	fail "zero SCR CRC should be a notice"
 
 json get "$PHILIPS" cid > "$TMP/getcid.json" || fail "get cid"
 jq -e '.register.decoded.mid == 254' "$TMP/getcid.json" >/dev/null ||

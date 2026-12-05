@@ -53,6 +53,19 @@ void test_decoder(void)
 	TEST_EQ_U64(csd.capacity_bytes, 1073741824ull);
 	TEST_ASSERT(!csd.capacity_authoritative);
 
+	/* Real 128 MB SDSC sample: SCR CRC field is zero. */
+	TEST_ASSERT(sf_parse_hex("002e00325f5980f0ffff7f818a400065", raw,
+				 16, &len) == 0);
+	TEST_ASSERT(sf_decode_csd(SF_CARD_SD, raw, &csd, NULL, 0) == 0);
+	TEST_EQ_U64(csd.capacity_bytes, 126353408ull);
+	TEST_ASSERT(csd.crc_ok);
+	TEST_ASSERT(sf_parse_hex("0225000001000000", raw, 8, &len) == 0);
+	TEST_ASSERT(sf_decode_scr(raw, &scr, NULL, 0) == 0);
+	TEST_EQ_U64(scr.spec, 2);
+	TEST_EQ_U64(scr.bus_widths, 5);
+	TEST_ASSERT(!scr.crc_ok);
+	TEST_EQ_U64(scr.crc, 0);
+
 	TEST_ASSERT(sf_parse_hex("028584830000004f", raw, 8, &len) == 0);
 	TEST_ASSERT(sf_decode_scr(raw, &scr, NULL, 0) == 0);
 	TEST_EQ_U64(scr.spec, 2);

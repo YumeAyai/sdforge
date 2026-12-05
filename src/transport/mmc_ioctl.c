@@ -131,6 +131,7 @@ static int mmc_exec(struct sf_transport *t, const struct sf_cmd *cmd,
 		return resp->error;
 	}
 	resp->r1 = ic.response[0];
+	resp->illegal_command = (resp->r1 & (1u << 22)) != 0;
 	if (cmd->resp == SF_RESP_R2) {
 		size_t i;
 

@@ -20,6 +20,20 @@
 #define DEFAULT_CMD_TIMEOUT_MS 1000u
 #define INIT_TIMEOUT_MS 3000u
 
+static bool r1_is_illegal(const struct sf_transport *t, uint32_t r1)
+{
+	if (sf_transport_is_spi(t))
+		return (r1 & 0x04u) != 0;
+	return (r1 & (1u << 22)) != 0;
+}
+
+static bool r1_is_error(const struct sf_transport *t, uint32_t r1)
+{
+	if (sf_transport_is_spi(t))
+		return (r1 & 0x7eu) != 0;
+	return (r1 & 0xfff9e008u) != 0;
+}
+
 static int exec_cmd(struct sf_transport *t, uint8_t index, uint32_t arg,
 		    enum sf_resp_type resp_type, uint8_t *data,
 		    size_t block_size, size_t block_count, unsigned timeout_ms,
@@ -96,14 +110,14 @@ int sf_sd_read_register(struct sf_transport *t, const struct sf_sd_state *state,
 			     sf_strerror(rc));
 		return rc;
 	}
-	if (resp.r1 & 0x04) {
+	if (r1_is_illegal(t, resp.r1)) {
 		sf_set_error(err, errlen, "CMD%u not supported (illegal command)",
 			     index);
 		return SF_ENOTSUP;
 	}
-	if (resp.r1 & 0xfd) {
-		sf_set_error(err, errlen, "CMD%u card error, R1=0x%02x", index,
-			     resp.r1 & 0xff);
+	if (r1_is_error(t, resp.r1)) {
+		sf_set_error(err, errlen, "CMD%u card error, R1=0x%08x", index,
+			     resp.r1);
 		return SF_EIO;
 	}
 	return SF_OK;
@@ -430,11 +444,11 @@ int sf_native_probe(struct sf_transport *t, const struct sf_device *dev,
 		return rc;
 	}
 	r1 = resp.r1;
-	if (r1 & 0x04) {
+	if (r1_is_illegal(t, r1)) {
 		sf_set_error(err, errlen, "card rejected CMD13");
 		return SF_ENOTSUP;
 	}
-	if (r1 & 0xfff9e008u) {
+	if (r1_is_error(t, r1)) {
 		sf_set_error(err, errlen,
 			     "card reports an error in R1 (0x%08x)", r1);
 		return SF_EIO;
@@ -468,7 +482,7 @@ int sf_mmc_read_ext_csd(struct sf_transport *t,
 			     sf_strerror(rc));
 		return rc;
 	}
-	if (resp.r1 & 0xfff9e008u) {
+	if (r1_is_error(t, resp.r1)) {
 		sf_set_error(err, errlen, "EXT_CSD read R1 error 0x%08x",
 			     resp.r1);
 		return SF_EIO;
